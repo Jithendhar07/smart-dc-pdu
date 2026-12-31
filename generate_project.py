@@ -475,7 +475,7 @@ def write_sch():
 # Clean, symmetric 100mm x 80mm 2-layer board: (100, 50) to (200, 130)
 # ---------------------------------------------------------------------------
 
-def fp_2pad(ref, val, x, y, rot=0, w=1.0, h=1.2, pitch=2.0, n1=(1, "VIN_RAW"), n2=(2, "GND")):
+def fp_2pad(ref, val, x, y, rot=0, w=1.0, h=1.2, pitch=2.0, n1=(1, "VIN_RAW"), n2=(2, "GND"), model3d="Resistor_SMD.3dshapes/R_0603_1608Metric.wrl"):
     bx = pitch / 2 + w / 2 + 0.35
     by = h / 2 + 0.35
     fx = pitch / 2 + 0.15
@@ -491,6 +491,7 @@ def fp_2pad(ref, val, x, y, rot=0, w=1.0, h=1.2, pitch=2.0, n1=(1, "VIN_RAW"), n
     (fp_circle (center {-bx - 0.3:.2f} 0) (end {-bx - 0.1:.2f} 0) (width 0.15) (fill solid) (layer "F.SilkS") (tstamp "{uid()}"))
     (pad "1" smd rect (at {-pitch/2} 0 {rot}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (net {n1[0]} "{n1[1]}") (tstamp "{uid()}"))
     (pad "2" smd rect (at {pitch/2} 0 {rot}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (net {n2[0]} "{n2[1]}") (tstamp "{uid()}"))
+    (model "${{KICAD10_3DMODEL_DIR}}/{model3d}" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   )"""
 
 
@@ -507,6 +508,7 @@ def fp_sot223(ref, val, x, y, n_in, n_gnd, n_out):
     (pad "2" smd rect (at 0 3.1) (size 1.2 1.8) (layers "F.Cu" "F.Paste" "F.Mask") (net {n_gnd[0]} "{n_gnd[1]}") (tstamp "{uid()}"))
     (pad "2" smd rect (at 0 -3.1) (size 3.6 1.8) (layers "F.Cu" "F.Paste" "F.Mask") (net {n_gnd[0]} "{n_gnd[1]}") (tstamp "{uid()}"))
     (pad "3" smd rect (at 2.3 3.1) (size 1.2 1.8) (layers "F.Cu" "F.Paste" "F.Mask") (net {n_out[0]} "{n_out[1]}") (tstamp "{uid()}"))
+    (model "${{KICAD10_3DMODEL_DIR}}/Package_TO_SOT_SMD.3dshapes/SOT-223.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 90)))
   )"""
 
 
@@ -524,6 +526,7 @@ def fp_efuse_soic8(ref, val, x, y, n_in, n_en, n_flt, n_out, n_ilim, n_gnd):
     (pad "6" smd rect (at -2.7 1.905) (size 1.5 0.65) (layers "F.Cu" "F.Paste" "F.Mask") (net {n_gnd[0]} "{n_gnd[1]}") (tstamp "{uid()}"))
     (pad "4" smd rect (at 2.7 -1.905) (size 1.5 1.8) (layers "F.Cu" "F.Paste" "F.Mask") (net {n_out[0]} "{n_out[1]}") (tstamp "{uid()}"))
     (pad "5" smd rect (at 2.7 1.27) (size 1.5 0.65) (layers "F.Cu" "F.Paste" "F.Mask") (net {n_ilim[0]} "{n_ilim[1]}") (tstamp "{uid()}"))
+    (model "${{KICAD10_3DMODEL_DIR}}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   )"""
 
 
@@ -537,6 +540,7 @@ def fp_terminal_2pin(ref, val, x, y, rot, n1, n2):
     (fp_rect (start -3.8 -3.2) (end 8.88 3.2) (width 0.15) (fill none) (layer "F.SilkS") (tstamp "{uid()}"))
     (pad "1" thru_hole rect (at 0 0 {rot}) (size 2.8 2.8) (drill 1.3) (layers "*.Cu" "*.Mask") (net {n1[0]} "{n1[1]}") (tstamp "{uid()}"))
     (pad "2" thru_hole circle (at 5.08 0 {rot}) (size 2.8 2.8) (drill 1.3) (layers "*.Cu" "*.Mask") (net {n2[0]} "{n2[1]}") (tstamp "{uid()}"))
+    (model "${{KICAD10_3DMODEL_DIR}}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   )"""
 
 
@@ -552,6 +556,7 @@ def fp_header_10pin(ref, val, x, y, nets):
     (fp_text value "{val}" (at 0 25.0) (layer "F.Fab") (effects (font (size 0.9 0.9) (thickness 0.15))) (tstamp "{uid()}"))
     (fp_rect (start -1.27 -1.27) (end 1.27 24.13) (width 0.12) (fill none) (layer "F.SilkS") (tstamp "{uid()}"))
     {pads}
+    (model "${{KICAD10_3DMODEL_DIR}}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x10_P2.54mm_Vertical.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   )"""
 
 
@@ -627,15 +632,15 @@ def write_pcb():
     # J1 (DC_IN) at (107, 65) rot=90 -> Pad 1 (VIN_RAW) at (107, 65), Pad 2 (GND) at (107, 70.08)
     lines.append(fp_terminal_2pin("J1", "DC_IN", 107, 65, 90, (1, "VIN_RAW"), (2, "GND")))
     # Fuse F1 at (117, 65) -> Pad 1 at (114.8, 65), Pad 2 at (119.2, 65)
-    lines.append(fp_2pad("F1", "10A", 117, 65, 0, 1.8, 2.6, 4.4, (1, "VIN_RAW"), (3, "VIN_PROT")))
+    lines.append(fp_2pad("F1", "10A", 117, 65, 0, 1.8, 2.6, 4.4, (1, "VIN_RAW"), (3, "VIN_PROT"), "Fuse.3dshapes/Fuse_1812_4532Metric.wrl"))
     lines.append(seg(107, 65, 114.8, 65, 1.5, nm["VIN_RAW"]))
 
     # TVS D1 at (126, 67) rot=90 -> Pad 1 (VIN_PROT) at (126, 64.9), Pad 2 (GND) at (126, 69.1)
-    lines.append(fp_2pad("D1", "SMBJ28A", 126, 67, 90, 1.8, 2.2, 4.2, (3, "VIN_PROT"), (2, "GND")))
+    lines.append(fp_2pad("D1", "SMBJ28A", 126, 67, 90, 1.8, 2.2, 4.2, (3, "VIN_PROT"), (2, "GND"), "Diode_SMD.3dshapes/D_SMB.wrl"))
     # Bulk Cap C1 at (133, 67) rot=90 -> Pad 1 at (133, 64.75), Pad 2 at (133, 69.25)
-    lines.append(fp_2pad("C1", "100uF", 133, 67, 90, 2.0, 2.5, 4.5, (3, "VIN_PROT"), (2, "GND")))
+    lines.append(fp_2pad("C1", "100uF", 133, 67, 90, 2.0, 2.5, 4.5, (3, "VIN_PROT"), (2, "GND"), "Capacitor_SMD.3dshapes/CP_Elec_8x10.wrl"))
     # Decoupling C2 at (139, 67) rot=90 -> Pad 1 at (139, 66), Pad 2 at (139, 68)
-    lines.append(fp_2pad("C2", "100nF", 139, 67, 90, 1.0, 1.2, 2.0, (3, "VIN_PROT"), (2, "GND")))
+    lines.append(fp_2pad("C2", "100nF", 139, 67, 90, 1.0, 1.2, 2.0, (3, "VIN_PROT"), (2, "GND"), "Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"))
 
     # Route VIN_PROT top bus from F1 (119.2, 65) to D1, C1, C2 and vertical trunk at x=145
     lines.append(seg(119.2, 65, 126, 65, 1.2, nm["VIN_PROT"]))
@@ -649,12 +654,12 @@ def write_pcb():
     lines.append(seg(123.7, 64.9, 123.7, 81.1, 0.5, nm["VIN_PROT"]))
 
     # C3 (1uF) on +3V3 at (134, 81.1)
-    lines.append(fp_2pad("C3", "1uF", 134, 81.1, 90, 1.0, 1.2, 2.0, (4, "+3V3"), (2, "GND")))
+    lines.append(fp_2pad("C3", "1uF", 134, 81.1, 90, 1.0, 1.2, 2.0, (4, "+3V3"), (2, "GND"), "Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"))
     lines.append(seg(128.3, 81.1, 134, 80.1, 0.4, nm["+3V3"]))
 
     # Power LED R1 + D2 at (139, 77) & (139, 82)
     lines.append(fp_2pad("R1", "1k", 139, 77, 90, 0.8, 0.9, 1.6, (4, "+3V3"), (5, "LED_PWR_A")))
-    lines.append(fp_2pad("D2", "PWR", 139, 82, 90, 0.8, 0.9, 1.6, (5, "LED_PWR_A"), (2, "GND")))
+    lines.append(fp_2pad("D2", "PWR", 139, 82, 90, 0.8, 0.9, 1.6, (5, "LED_PWR_A"), (2, "GND"), "LED_SMD.3dshapes/LED_0603_1608Metric.wrl"))
     lines.append(seg(134, 80.1, 134, 76.2, 0.3, nm["+3V3"]))
     lines.append(seg(134, 76.2, 139, 76.2, 0.3, nm["+3V3"]))
     lines.append(seg(139, 77.8, 139, 81.2, 0.25, nm["LED_PWR_A"]))
@@ -701,11 +706,11 @@ def write_pcb():
         lines.append(seg(161.2, y_ch + 1.27, 161.2, y_ch + 3.5, 0.25, n_ilim[0]))
 
         # Output Cap C(ch+3) at (169, y_ch - 1.9) rot=90
-        lines.append(fp_2pad(f"C{ch+3}", "10uF", 169, y_ch - 1.9, 90, 1.0, 1.2, 2.0, n_out, n_gnd))
+        lines.append(fp_2pad(f"C{ch+3}", "10uF", 169, y_ch - 1.9, 90, 1.0, 1.2, 2.0, n_out, n_gnd, "Capacitor_SMD.3dshapes/C_0805_2012Metric.wrl"))
         # Status Resistor R(ch+1) at (176, y_ch - 1.9) rot=90
         lines.append(fp_2pad(f"R{ch+1}", "2.2k", 176, y_ch - 1.9, 90, 0.8, 0.9, 1.6, n_out, n_led))
         # Status LED D(ch+2) at (181, y_ch - 1.9) rot=90
-        lines.append(fp_2pad(f"D{ch+2}", f"CH{ch}", 181, y_ch - 1.9, 90, 0.8, 0.9, 1.6, n_led, n_gnd))
+        lines.append(fp_2pad(f"D{ch+2}", f"CH{ch}", 181, y_ch - 1.9, 90, 0.8, 0.9, 1.6, n_led, n_gnd, "LED_SMD.3dshapes/LED_0603_1608Metric.wrl"))
 
         # Output Terminal J(ch+1) at (191, y_ch - 2.5) rot=90 -> Pad 1 at (191, y_ch - 2.5), Pad 2 GND at (191, y_ch + 2.58)
         lines.append(fp_terminal_2pin(f"J{ch+1}", f"CH{ch}", 191, y_ch - 2.5, 90, n_out, n_gnd))
